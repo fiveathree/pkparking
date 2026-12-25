@@ -77,7 +77,7 @@
     const d = document.createElement('dialog');
     d.id = 'save-transfer'; d.setAttribute('aria-labelledby', 'st-h');
     d.innerHTML = `<style>
-#save-transfer{box-sizing:border-box;width:min(360px,calc(100vw - 32px));height:256px;padding:18px;border:1px solid #6b6458;border-radius:12px;background:#211e1a;color:#f3eee4;font:15px/1.5 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;text-align:left}
+#save-transfer{box-sizing:border-box;margin:auto;width:min(360px,calc(100vw - 32px));height:256px;padding:18px;border:1px solid #6b6458;border-radius:12px;background:#211e1a;color:#f3eee4;font:15px/1.5 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;text-align:left}
 #save-transfer::backdrop{background:rgba(0,0,0,.6)}
 #save-transfer h2{margin:0 0 6px;font:700 18px/1.4 inherit;color:#fff}
 #save-transfer p{margin:0 0 12px;min-height:68px;font-size:14px;color:#d9d1c2}
