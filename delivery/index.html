@@ -202,6 +202,7 @@ button.pri{background:var(--brand);border-color:var(--brand);color:#fff}
 <script src="https://cdn.jsdelivr.net/npm/leaflet.heat@0.2.0/dist/leaflet-heat.js" integrity="sha384-mFKkGiGvT5vo1fEyGCD3hshDdKmW3wzXW/x+fWriYJArD0R3gawT6lMvLboM22c0" crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="drive.js"></script>
+<script src="../save-transfer.js"></script>
 <script>
 (() => {
 'use strict';
@@ -946,7 +947,10 @@ function pickCity(note) {
   const sv = readSave();
   overlay(`<h2>外送風雲</h2><p style="margin-bottom:10px">揀一個城市做中央調度。${note || ''}</p><div class="cities">${Object.entries(CITIES).map(([id, c]) => { const s = sv.cities[id];
     return `<div class="city"><h3>${c.name}</h3><span class="btns"><button class="pri" data-city="${id}">${s ? '繼續' : '開始'}</button>${s ? `<button data-reset="${id}">重新開始</button>` : ''}</span>
-      <p>${c.area}・${c.vehName}<br>${s ? `第 ${s.day} 日・💰${c.cur}${s.money.toLocaleString('en-US')}・⭐${s.rating.toFixed(2)}` : '新遊戲'}</p></div>`; }).join('')}</div>`, 'market');
+      <p>${c.area}・${c.vehName}<br>${s ? `第 ${s.day} 日・💰${c.cur}${s.money.toLocaleString('en-US')}・⭐${s.rating.toFixed(2)}` : '新遊戲'}</p></div>`; }).join('')}</div><button id="bMove" style="margin-top:10px">匯出／匯入存檔</button>`, 'market');
+  // 只帶進度；地圖資料會自動重新下載
+  $('bMove').onclick = () => openSaveTransfer({ id: 'pkparking-delivery', name: '外送風雲', keys: [SAVE_KEY],
+    check: (k, d) => Object.keys(d.cities).length > 0 && (d.cur === null || Object.hasOwn(CITIES, d.cur)) && Object.entries(d.cities).every(([id, c]) => Object.hasOwn(CITIES, id) && ['day', 'money', 'rating', 'comm'].every(x => Number.isFinite(c[x])) && ['couriers', 'mins', 'off'].every(x => Array.isArray(c[x])) && !!c.wx && typeof c.wx === 'object' && !!c.market) });
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-city],[data-reset]'); if (!b) return;

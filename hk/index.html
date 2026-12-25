@@ -181,6 +181,7 @@ button:focus-visible{outline:2px solid var(--paint);outline-offset:2px}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="../save-transfer.js"></script>
 <script>
 
 (() => {
@@ -720,9 +721,11 @@ function showMenu() {
   showOverlay(`<div class="card">
     <div class="brand"><div class="stripe"></div><h1>窄位泊車王</h1><p>香港式地庫窄位，右軚車，自動波。由 B1 一路落到 B6 地獄格，車身要全部入晒白線先算泊好。</p></div>
     <div class="levels">${cards}</div>
+    <div class="btns"><button class="btn ghost" id="bMove">匯出／匯入存檔</button></div>
     <div class="help">鏡頭有三個：俯視、追蹤、司機視角（坐喺右軚位睇出去，入 R 波會出倒車鏡頭）。<br>手機：左下軚盤用手指轉（左右各一圈半），右下揀 P R N D 波、踩煞車同油。放開煞車車會慢慢蠕動，好似真自動波。<br>
     <a href="../" style="color:var(--paint);font-weight:700;text-decoration:none">← 返主頁揀香港／台灣</a><br>鍵盤：<kbd>←</kbd><kbd>→</kbd> 扭軚、<kbd>C</kbd> 回正、<kbd>↑</kbd> 油、<kbd>↓</kbd>/<kbd>空格</kbd> 煞車、<kbd>Q</kbd> 換 R、<kbd>E</kbd> 換 D、<kbd>F</kbd> 泊 P、<kbd>R</kbd> 重試、<kbd>V</kbd> 換鏡頭（俯視／追蹤／司機視角，司機視角可以拖畫面四圍望）。</div>
   </div>`);
+  document.getElementById('bMove').onclick = () => openSaveTransfer({ id: 'pkparking-hk', name: '窄位泊車王', keys: ['zwp-progress'], check: (k, d) => Object.keys(d).length > 0 && Object.entries(d).every(([c, n]) => /^[\w-]{1,12}$/.test(c) && Number.isInteger(n) && n >= 0 && n <= 3) });
 }
 function showIntro() {
   showOverlay(`<div class="card result">

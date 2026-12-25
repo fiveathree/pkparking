@@ -138,6 +138,7 @@ dt{color:var(--muted)} dd{margin:0;font-family:var(--f-mono);font-variant-numeri
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="../save-transfer.js"></script>
 <script>
 (() => {
 'use strict';
@@ -733,8 +734,10 @@ function showMenu() {
   showOverlay(`<div class="card"><div class="brand"><div class="slots"></div><h1>機車格<i>地獄</i></h1>
     <p>台灣街頭騎樓前嘅機車格，一架貼一架。機車可以用腳踩慢慢倒後，窄到唔得就要落車用手推；隔籬泊斜咗，就要幫人擺正。推冧人哋架車會扣分。</p></div>
     <div class="levels">${cards}</div>
+    <div class="btns"><button class="btn ghost" id="bMove">匯出／匯入存檔</button></div>
     <div class="help">手機：左下搖桿推去邊就去邊。右下「落車／上車」同「推車」。行到車頭旁邊撳就推車頭，行到車尾後面撳就拉車尾。<br>
     <a class="xlink" href="../">← 返主頁揀香港／台灣</a><br>鍵盤：<kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向鍵移動、<kbd>F</kbd> 上落車、<kbd>E</kbd> 推車／放手、<kbd>V</kbd> 換鏡頭（街景／俯視／主視角，主視角可以拖畫面四圍望）、<kbd>R</kbd> 重來。</div></div>`);
+  document.getElementById('bMove').onclick = () => openSaveTransfer({ id: 'pkparking-tw', name: '機車格地獄', keys: ['jcg-progress'], check: (k, d) => Object.keys(d).length > 0 && Object.entries(d).every(([c, n]) => /^[\w-]{1,12}$/.test(c) && Number.isInteger(n) && n >= 0 && n <= 3) });
 }
 function showIntro() {
   phase = 'intro';
